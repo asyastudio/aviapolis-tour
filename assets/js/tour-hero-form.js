@@ -6,7 +6,7 @@
 (function () {
   var CSS =
     '#allrecords .thf{width:600px;max-width:100%;margin:26px auto 0;text-align:left;animation:heroIn 1s cubic-bezier(.2,.7,.2,1) .5s both}' +
-    '#allrecords .thf__row{display:flex;align-items:center;padding:4px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;box-shadow:none}' +
+    '#allrecords .thf__row{display:flex;align-items:center;padding:4px;background:rgba(19,19,19,.32);border:1px solid rgba(255,255,255,.5);border-radius:999px;box-shadow:none}' +
     '#allrecords .thf__row input[type=text],#allrecords .thf__row input[type=tel]{flex:1 1 0;min-width:0;width:100%;height:42px;padding:0 18px;border:0;background:transparent;font:400 15px/20px "Aviapolis",Arial,sans-serif;color:#fff;outline:none;border-radius:0;box-shadow:none}' +
     '#allrecords .thf__row input::placeholder{color:rgba(255,255,255,.78);opacity:1}' +
     '#allrecords .thf__row input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}' +
@@ -19,12 +19,12 @@
     '#allrecords .thf__agree input{flex:none;width:14px;height:14px;margin:0;accent-color:#0039A2}' +
     '#allrecords .thf__err{margin:8px 0 0;padding-left:22px;text-align:left;font-size:13px;line-height:18px;color:#fff;font-weight:700;text-shadow:0 1px 8px rgba(19,19,19,.5)}' +
     '#allrecords .thf__err:empty{display:none}' +
-    '#allrecords .thf__ok{width:560px;max-width:100%;margin:26px auto 0;padding:14px 22px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:20px;font-size:16px;line-height:1.4;color:#fff;text-align:center}' +
+    '#allrecords .thf__ok{width:560px;max-width:100%;margin:26px auto 0;padding:14px 22px;background:rgba(19,19,19,.32);border:1px solid rgba(255,255,255,.5);border-radius:20px;font-size:16px;line-height:1.4;color:#fff;text-align:center}' +
     '#allrecords .hero .hero-links.thf-links{position:static;margin-top:22px}' +
     '@media (max-width:960px){' +
       '#allrecords .thf{margin-top:20px}' +
       '#allrecords .thf__row{flex-direction:column;align-items:stretch;gap:8px;padding:0;background:none;border:0;border-radius:0}' +
-      '#allrecords .thf__row input[type=text],#allrecords .thf__row input[type=tel]{flex:none;height:46px;padding:0 18px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px}' +
+      '#allrecords .thf__row input[type=text],#allrecords .thf__row input[type=tel]{flex:none;height:46px;padding:0 18px;background:rgba(19,19,19,.32);border:1px solid rgba(255,255,255,.5);border-radius:999px}' +
       '#allrecords .thf__row .pcc{flex:none!important;border-left:0}' +
       '#allrecords .thf__btn{height:46px}' +
       '#allrecords .thf__agree{justify-content:flex-start;align-items:flex-start;text-align:left;padding-left:4px}#allrecords .thf__err{padding-left:4px}' +
