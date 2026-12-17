@@ -20,7 +20,7 @@
     '#allrecords .thf__err{margin:8px 0 0;padding-left:22px;text-align:left;font-size:13px;line-height:18px;color:#fff;font-weight:700;text-shadow:0 1px 8px rgba(19,19,19,.5)}' +
     '#allrecords .thf__err:empty{display:none}' +
     '#allrecords .thf__ok{width:560px;max-width:100%;margin:26px auto 0;padding:14px 22px;background:rgba(19,19,19,.32);border:1px solid rgba(255,255,255,.5);border-radius:20px;font-size:16px;line-height:1.4;color:#fff;text-align:center}' +
-    '#allrecords .hero .hero-links.thf-links{position:static;margin-top:22px}' +
+    '#allrecords .hero .hero-links.thf-links{position:static;margin-top:40px}' +
     '@media (max-width:960px){' +
       '#allrecords .thf{margin-top:20px}' +
       '#allrecords .thf__row{flex-direction:column;align-items:stretch;gap:8px;padding:0;background:none;border:0;border-radius:0}' +
@@ -32,7 +32,7 @@
     '}' +
     '@media (max-width:760px){' +
       '#allrecords .hero{padding-bottom:90px}' +
-      '#allrecords .hero .hero-links.thf-links{position:static;margin-top:20px;color:#fff;text-shadow:0 1px 8px rgba(19,19,19,.35)}' +
+      '#allrecords .hero .hero-links.thf-links{position:static;margin-top:32px;color:#fff;text-shadow:0 1px 8px rgba(19,19,19,.35)}' +
     '}';
 
   var BUY_CSS =
