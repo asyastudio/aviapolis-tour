@@ -121,6 +121,19 @@
       var st = document.createElement('style'); st.id = 'pcc-css'; st.textContent = CSS; document.head.appendChild(st);
     }
     document.querySelectorAll('input[type=tel]').forEach(enhance);
+    /* поля, которые скрипты добавляют позже (например, форма в шапке тура) */
+    if (!run.mo && 'MutationObserver' in window && document.body) {
+      run.mo = new MutationObserver(function (ms) {
+        ms.forEach(function (m) {
+          m.addedNodes.forEach(function (n) {
+            if (n.nodeType !== 1 || (n.closest && n.closest('.pcc'))) return;
+            if (n.matches && n.matches('input[type=tel]')) enhance(n);
+            else if (n.querySelectorAll) n.querySelectorAll('input[type=tel]').forEach(enhance);
+          });
+        });
+      });
+      run.mo.observe(document.body, { childList: true, subtree: true });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 0); });
   else setTimeout(run, 0);
