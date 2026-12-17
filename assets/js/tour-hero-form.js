@@ -21,6 +21,7 @@
     '#allrecords .thf__err:empty{display:none}' +
     '#allrecords .thf__ok{width:560px;max-width:100%;margin:26px auto 0;padding:14px 22px;background:rgba(19,19,19,.32);border:1px solid rgba(255,255,255,.5);border-radius:20px;font-size:16px;line-height:1.4;color:#fff;text-align:center}' +
     '#allrecords .hero .hero-links.thf-links{position:static;margin-top:40px}' +
+    '@media (min-width:761px){#allrecords .hero .hero-in{transform:translateY(-70px)}}' +
     '@media (max-width:960px){' +
       '#allrecords .thf{margin-top:20px}' +
       '#allrecords .thf__row{flex-direction:column;align-items:stretch;gap:8px;padding:0;background:none;border:0;border-radius:0}' +
