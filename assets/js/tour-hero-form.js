@@ -12,8 +12,8 @@
     '#allrecords .thf__row input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 9999s}' +
     '#allrecords .thf__row .pcc{flex:1 1 0;border-left:1px solid rgba(255,255,255,.4)}' +
     '#allrecords .thf .pcc-cc{color:#fff}' +
-    '#allrecords .thf__btn{flex:none;height:42px;padding:0 24px;border:0;border-radius:999px;background:#fff;color:#0039A2;font:700 13px/1 "Aviapolis",Arial,sans-serif;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}' +
-    '#allrecords .thf__btn:hover{background:#0039A2;color:#fff}' +
+    '#allrecords .thf__btn{flex:none;height:42px;padding:0 24px;border:0;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);color:#fff;font:700 13px/1 "Aviapolis",Arial,sans-serif;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}' +
+    '#allrecords .thf__btn:hover{background:#fff;color:#0039A2}' +
     '#allrecords .thf__hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}' +
     '#allrecords .thf__agree{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:10px 0 0;padding-left:22px;font-size:13px;line-height:18px;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(19,19,19,.35);cursor:pointer}' +
     '#allrecords .thf__agree input{flex:none;width:14px;height:14px;margin:0;accent-color:#0039A2}' +
