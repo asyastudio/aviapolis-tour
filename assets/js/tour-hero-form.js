@@ -33,14 +33,38 @@
       '#allrecords .hero .hero-links.thf-links{position:static;margin-top:22px;color:#fff;text-shadow:0 1px 8px rgba(19,19,19,.35)}' +
     '}';
 
+  var BUY_CSS =
+    '#allrecords .top-r .pill,#allrecords .top-r .thf-buy{width:160px;justify-content:center;box-sizing:border-box}' +
+    '#allrecords a.thf-buy{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #fff;text-decoration:none}' +
+    '#allrecords a.thf-buy:hover{background:#fff!important;color:#0039A2!important}' +
+    '#allrecords .mnav-btns{display:flex;gap:10px}' +
+    '#allrecords .mnav-btns .pill{flex:1 1 0;width:auto;margin:0;justify-content:center}';
+
+  function addBuy(key) {
+    var url = key === 'yugra' ? 'https://aviapolis-tour.ru/booking?tour=yugra' : '/booking?tour=karelia';
+    var st = document.createElement('style'); st.textContent = BUY_CSS; document.head.appendChild(st);
+    var top = document.querySelector('#allrecords .top-r .pill');
+    if (top && !top.parentNode.querySelector('.thf-buy')) {
+      var a = document.createElement('a'); a.className = 'pill thf-buy'; a.href = url; a.textContent = 'Купить';
+      top.parentNode.insertBefore(a, top);
+    }
+    var mp = document.querySelector('#allrecords .mnav-in > .pill');
+    if (mp && !document.querySelector('.mnav-btns')) {
+      var w = document.createElement('div'); w.className = 'mnav-btns';
+      var b = document.createElement('a'); b.className = 'pill thf-buy'; b.href = url; b.textContent = 'Купить тур';
+      mp.parentNode.insertBefore(w, mp); w.appendChild(b); w.appendChild(mp);
+    }
+  }
+
   var BTN = { 'karelia': 'Хочу поехать', 'yugra': 'Хочу поехать' };
 
   function build() {
     var hero = document.querySelector('#allrecords header.hero');
     var inner = hero && hero.querySelector('.hero-in');
     if (!inner || hero.querySelector('.thf')) return;
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var key = /yugra/.test(location.hostname) ? 'yugra' : 'karelia';
+    try { addBuy(key); } catch (e) {}
+    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var f = document.createElement('form');
     f.className = 'thf t-form-off'; f.noValidate = true;
     f.innerHTML =
