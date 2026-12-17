@@ -43,7 +43,7 @@
     '#allrecords .mnav-btns .pill{flex:1 1 0;width:auto;margin:0;justify-content:center}';
 
   function addBuy(key) {
-    var url = key === 'yugra' ? 'https://aviapolis-tour.ru/booking?tour=yugra' : '/booking?tour=karelia';
+    var url = key === 'yugra' ? 'https://aviapolis-tour.ru/booking?tour=yugra' : key === 'ski' ? 'https://aviapolis-tour.ru/booking?tour=ural' : '/booking?tour=karelia';
     var st = document.createElement('style'); st.textContent = BUY_CSS; document.head.appendChild(st);
     var top = document.querySelector('#allrecords .top-r .pill');
     if (top && !top.parentNode.querySelector('.thf-buy')) {
@@ -58,13 +58,20 @@
     }
   }
 
-  var BTN = { 'karelia': 'Хочу поехать', 'yugra': 'Хочу поехать' };
+  var BTN = { 'karelia': 'Хочу поехать', 'yugra': 'Хочу поехать', 'ski': 'Хочу поехать' };
+  /* Южный Урал (ski.aviapolis-tour.ru) — свой сайт, не Tilda: обёртки #allrecords нет, общего обработчика заявок тоже.
+     Ставим id на body, чтобы работали те же стили, а заявку отправляем сами в amo.php этого сайта */
+  var SKI = /(^|\.)ski\./.test(location.hostname);
+  if (SKI && !document.getElementById('allrecords')) {
+    var setId = function () { if (document.body && !document.getElementById('allrecords')) document.body.id = 'allrecords'; };
+    if (document.body) setId(); else document.addEventListener('DOMContentLoaded', setId);
+  }
 
   function build() {
     var hero = document.querySelector('#allrecords header.hero');
     var inner = hero && hero.querySelector('.hero-in');
     if (!inner || hero.querySelector('.thf')) return;
-    var key = /yugra/.test(location.hostname) ? 'yugra' : 'karelia';
+    var key = SKI ? 'ski' : /yugra/.test(location.hostname) ? 'yugra' : 'karelia';
     try { addBuy(key); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var f = document.createElement('form');
@@ -93,6 +100,15 @@
       else if (!f.elements.agree.checked) m = 'Отметьте согласие на обработку данных';
       err.textContent = m;
       if (m) return;
+      if (key === 'ski') {
+        if (f.elements.site.value) { f.hidden = true; ok.hidden = false; return; }
+        var btn = f.querySelector('.thf__btn'); btn.disabled = true;
+        fetch('/amo.php', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+          body: JSON.stringify({ name: n, phone: f.elements.phone.value.trim(), tour: 'Полёт на лыжах. Урал', page: location.href }) })
+          .then(function (r) { if (r.ok) { f.hidden = true; ok.hidden = false; } else throw 0; })
+          .catch(function () { btn.disabled = false; err.textContent = 'Не получилось отправить. Попробуйте ещё раз через минуту'; });
+        return;
+      }
       f.hidden = true; ok.hidden = false;
     });
   }
