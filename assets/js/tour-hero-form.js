@@ -151,6 +151,14 @@
       if (t) l.href = 'https://aviapolis-tour.ru' + t;
     });
   }
-  function start() { newLinks(); same(); build(); certDocs(); }
+  /* Ссылка на тур с #cert сразу открывает окно сертификата, если страница не открыла его сама */
+  function certOpen() {
+    if (location.hash !== '#cert') return;
+    setTimeout(function () {
+      var m = document.getElementById('cert'), l = document.querySelector('a[href="#cert"]');
+      if (m && m.hidden && l) l.click();
+    }, 300);
+  }
+  function start() { newLinks(); same(); build(); certDocs(); certOpen(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
