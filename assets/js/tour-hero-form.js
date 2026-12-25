@@ -136,6 +136,14 @@
     if (SKI) return;
     var st = document.createElement('style'); st.textContent = SAME_CSS; document.head.appendChild(st);
   }
-  function start() { same(); build(); certDocs(); }
+  /* Старые адреса туров в карточках главной и страницы оплаты сразу ведут на новые страницы, без переадресации */
+  function newLinks() {
+    var M = { 'https://ski.aviapolis-tour.ru': '/ural', 'https://yugra.aviapolis-tour.ru': '/yugra' };
+    document.querySelectorAll('a[href]').forEach(function (l) {
+      var t = M[l.getAttribute('href').replace(/\/$/, '')];
+      if (t) l.href = 'https://aviapolis-tour.ru' + t;
+    });
+  }
+  function start() { newLinks(); same(); build(); certDocs(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
