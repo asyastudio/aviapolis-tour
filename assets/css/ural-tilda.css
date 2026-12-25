@@ -415,8 +415,6 @@ ul{list-style:none}
 #allrecords .hero-links a{color:#fff}
 /* Обычное начертание: в общем коде сайта подключено только жирное */
 @font-face{font-family:"Aviapolis";src:url("../fonts/aviapolis-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-/* Ссылки первого экрана лежат на снегу: ровная подложка, чтобы читались */
-#allrecords .hero-links{gap:12px}
-#allrecords .hero-links a{display:inline-flex;align-items:center;height:38px;padding:0 20px;border-radius:999px;background:rgba(19,19,19,.42);color:#fff}
-#allrecords .hero-links a:hover{background:rgba(19,19,19,.6);text-decoration:none}
-@media (max-width:760px){#allrecords .hero-links{gap:8px;padding-inline:12px}#allrecords .hero-links a{height:36px;padding:0 14px;font-size:13px;white-space:nowrap}}
+/* Ссылки первого экрана: белые подчёркнутые, как на Карелии и Югре */
+#allrecords .hero-links a{text-decoration:underline;text-underline-offset:3px}
+#allrecords .hero-links a:hover{color:#fff}
