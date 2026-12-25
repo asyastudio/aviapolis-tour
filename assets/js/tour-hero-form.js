@@ -124,6 +124,16 @@
     p.innerHTML = '<a ' + L + ' href="' + U + 'sertifikat-pamyatka.html">Памятка: срок, обмен и&nbsp;возврат</a> &nbsp;·&nbsp; <a ' + L + ' href="' + U + 'sertifikat-oferta.html">Оферта и&nbsp;правила</a>';
     b.insertAdjacentElement('afterend', p);
   }
-  function start() { build(); certDocs(); }
+  /* Единый вид блока цены, окна сертификата и примечаний на всех турах */
+  var SAME_CSS =
+    '#allrecords .yp .yp-k{display:none}' +
+    '#allrecords .yp,#allrecords .yp a.yp-btn,#allrecords .yp a.yp-bbtn,#cert .yc-in,#cert .yc-t,#cert a.yc-btn{font-family:"Aviapolis","Inter",Arial,sans-serif}' +
+    '#allrecords .hero .hero-in p.hero-date{font-weight:400}' +
+    '#allrecords .prog-note,#allrecords .prog-note p{font-size:13px;line-height:19px;color:#6A7489}';
+  function same() {
+    if (SKI) return;
+    var st = document.createElement('style'); st.textContent = SAME_CSS; document.head.appendChild(st);
+  }
+  function start() { same(); build(); certDocs(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

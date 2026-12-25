@@ -418,3 +418,13 @@ ul{list-style:none}
 /* Ссылки первого экрана: белые подчёркнутые, как на Карелии и Югре */
 #allrecords .hero-links a{text-decoration:underline;text-underline-offset:3px}
 #allrecords .hero-links a:hover{color:#fff}
+
+/* Овал «Подарить сертификат»: размер и место как на Югре и в Карелии */
+#allrecords .price-note-wrap{zoom:1;translate:none;right:auto;left:calc(50% + 221px);top:-50px}
+#allrecords .price-note-wrap .price-gift-note .pn2{top:45px;left:6px}
+@media (max-width:1240px){#allrecords .price-note-wrap{left:calc(50% + 181px)}}
+@media (max-width:760px){
+  #allrecords .price-note-wrap{left:calc(50% + 18px);top:-2px}
+  #allrecords .price-note-wrap .price-gift-note .pn2{top:32px;left:4px}
+  #allrecords .price .price-sum{margin-top:70px}
+}
