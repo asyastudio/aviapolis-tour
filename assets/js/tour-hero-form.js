@@ -113,5 +113,17 @@
       f.hidden = true; ok.hidden = false;
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  /* Документы в окне сертификата, под кнопкой «Купить»: одинаково на всех турах */
+  function certDocs() {
+    var b = document.querySelector('#cert .yc-btn');
+    if (!b || document.querySelector('#cert .yc-docs')) return;
+    var L = 'style="color:#fff;text-decoration:underline;text-underline-offset:3px" target="_blank" rel="noopener"', U = 'https://ski.aviapolis-tour.ru/';
+    var p = document.createElement('p');
+    p.className = 'yc-docs';
+    p.style.cssText = 'margin:18px 0 0;padding:0;font-size:14px;line-height:22px;color:#fff';
+    p.innerHTML = '<a ' + L + ' href="' + U + 'sertifikat-pamyatka.html">Памятка: срок, обмен и&nbsp;возврат</a> &nbsp;·&nbsp; <a ' + L + ' href="' + U + 'sertifikat-oferta.html">Оферта и&nbsp;правила</a>';
+    b.insertAdjacentElement('afterend', p);
+  }
+  function start() { build(); certDocs(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
