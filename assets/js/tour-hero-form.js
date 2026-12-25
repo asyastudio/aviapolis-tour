@@ -151,9 +151,9 @@
       if (t) l.href = 'https://aviapolis-tour.ru' + t;
     });
   }
-  /* Оферта, оферта сертификатов и памятка переехали на основной сайт. Ссылку в окне оплаты страница меняет на ходу, поэтому проверяем ещё и при нажатии */
+  /* Оферта, оферта сертификатов и памятка переехали на основной сайт. Ссылку в окне оплаты (.t706) не трогаем: страница сама ставит туда оферту тура или сертификата по имени файла, а на новый адрес её переводит .htaccess на ski */
   var DOC = /^https:\/\/ski\.aviapolis-tour\.ru\/(oferta|sertifikat-oferta|sertifikat-pamyatka)\.html/;
-  function docFix(l) { var h = l.getAttribute('href') || ''; if (DOC.test(h)) l.href = h.replace(DOC, 'https://aviapolis-tour.ru/$1'); }
+  function docFix(l) { if (l.closest('.t706')) return; var h = l.getAttribute('href') || ''; if (DOC.test(h)) l.href = h.replace(DOC, 'https://aviapolis-tour.ru/$1'); }
   function docLinks() {
     if (SKI) return;
     document.querySelectorAll('a[href]').forEach(docFix);
