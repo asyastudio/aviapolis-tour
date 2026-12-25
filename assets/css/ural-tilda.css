@@ -425,7 +425,8 @@ ul{list-style:none}
 #allrecords .price-note-wrap .price-gift-note .pn2{top:45px;left:6px}
 @media (max-width:1240px){#allrecords .price-note-wrap{left:calc(50% + 181px)}}
 @media (max-width:760px){
-  #allrecords .price-note-wrap{left:calc(50% + 18px);top:-2px}
+  #allrecords .price-note-wrap{left:calc(50% + 18px);top:-72px}
+  #allrecords .price-btns{padding:0;margin-top:36px}
   #allrecords .price-note-wrap .price-gift-note .pn2{top:32px;left:4px}
   #allrecords .price .price-sum{margin-top:70px}
 }
