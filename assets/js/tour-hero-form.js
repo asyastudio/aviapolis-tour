@@ -1,4 +1,4 @@
-/* Форма заявки в первом экране страниц туров (Карелия, Югра).
+/* Форма заявки в первом экране страниц туров (Карелия, Югра, Южный Урал).
    Имя, телефон с выбором страны, кнопка, согласие. Ставится под текст шапки,
    ссылки «Краткий маршрут / Подробная программа» переезжают под форму.
    Отправку делает общий обработчик заявок в коде сайта (amoCRM и Телеграм):
@@ -44,7 +44,7 @@
     '#allrecords .mnav-btns .pill{flex:1 1 0;width:auto;margin:0;justify-content:center}';
 
   function addBuy(key) {
-    var url = key === 'yugra' ? 'https://aviapolis-tour.ru/booking?tour=yugra' : key === 'ski' ? 'https://aviapolis-tour.ru/booking?tour=ural' : '/booking?tour=karelia';
+    var url = key === 'yugra' ? 'https://aviapolis-tour.ru/booking?tour=yugra' : key === 'ski' || key === 'ural' ? 'https://aviapolis-tour.ru/booking?tour=ural' : '/booking?tour=karelia';
     var st = document.createElement('style'); st.textContent = BUY_CSS; document.head.appendChild(st);
     var top = document.querySelector('#allrecords .top-r .pill');
     if (top && !top.parentNode.querySelector('.thf-buy')) {
@@ -59,7 +59,7 @@
     }
   }
 
-  var BTN = { 'karelia': 'Хочу поехать', 'yugra': 'Хочу поехать', 'ski': 'Хочу поехать' };
+  var BTN = { 'karelia': 'Хочу поехать', 'yugra': 'Хочу поехать', 'ski': 'Хочу поехать', 'ural': 'Хочу поехать' };
   /* Южный Урал (ski.aviapolis-tour.ru) — свой сайт, не Tilda: обёртки #allrecords нет, общего обработчика заявок тоже.
      Ставим id на body, чтобы работали те же стили, а заявку отправляем сами в amo.php этого сайта */
   var SKI = /(^|\.)ski\./.test(location.hostname);
@@ -72,7 +72,7 @@
     var hero = document.querySelector('#allrecords header.hero');
     var inner = hero && hero.querySelector('.hero-in');
     if (!inner || hero.querySelector('.thf')) return;
-    var key = SKI ? 'ski' : /yugra/.test(location.hostname) ? 'yugra' : 'karelia';
+    var key = SKI ? 'ski' : /yugra/.test(location.hostname + location.pathname) ? 'yugra' : /^\/ural/.test(location.pathname) ? 'ural' : 'karelia';
     try { addBuy(key); } catch (e) {}
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     var f = document.createElement('form');
