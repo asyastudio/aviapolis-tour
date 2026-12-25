@@ -408,8 +408,9 @@ ul{list-style:none}
 #allrecords .t-rec{padding:0}
 #allrecords .t1370 a{text-decoration:none}
 #allrecords .t1370 .foot-legal a,#allrecords .t1370 .agree a{text-decoration:underline}
-/* Меню читается на снегу: ровная полупрозрачная полоса, как при прокрутке */
-.top{background:rgba(19,19,19,.34)}
+/* Шапка как на Карелии и Югре: прозрачная вверху страницы, такое же затемнение видео */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(19,19,19,.38) 0,rgba(19,19,19,.22) 45%,rgba(19,19,19,0) 80%);pointer-events:none}
+@media (min-width:761px){#allrecords .hero h1{margin-top:72px}}
 #allrecords .top .pill,#allrecords .mnav .pill{color:var(--blue)}
 #allrecords .top .pill:hover,#allrecords .mnav .pill:hover{color:#fff;background:var(--blue)}
 #allrecords .hero-links a{color:#fff}
