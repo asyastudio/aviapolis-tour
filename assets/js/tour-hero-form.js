@@ -4,6 +4,13 @@
    Отправку делает общий обработчик заявок в коде сайта (amoCRM и Телеграм):
    он сам ловит отправку любой формы с полями name, phone, agree. */
 (function () {
+  /* Старые адреса туров: если браузер показал сохранённую копию старой страницы, уводим на новую. Метки рекламы сохраняются */
+  var H = location.hostname, P = location.pathname, Q = location.search, NEW = 'https://aviapolis-tour.ru';
+  if (/^(www\.)?ski\.aviapolis-tour\.ru$/.test(H)) {
+    if (/^\/(index\.html|v[123]\.html|polet-na-lyzhah\.html)?$/.test(P)) { location.replace(NEW + '/ural' + Q + location.hash); return; }
+    if (P === '/sertifikat.html') { location.replace(NEW + '/ural' + Q + '#cert'); return; }
+  }
+  if (/^(www\.)?yugra\.aviapolis-tour\.ru$/.test(H) && /^\/(yugra|page398507809\.html)?$/.test(P)) { location.replace(NEW + '/yugra' + Q + location.hash); return; }
   var CSS =
     '#allrecords .thf{width:600px;max-width:100%;margin:26px auto 0;text-align:left;animation:heroIn 1s cubic-bezier(.2,.7,.2,1) .5s both}' +
     '#allrecords .thf__row{display:flex;align-items:center;padding:4px;background:rgba(19,19,19,.32);border:1px solid rgba(255,255,255,.5);border-radius:999px;box-shadow:none}' +
