@@ -124,11 +124,11 @@
   function certDocs() {
     var b = document.querySelector('#cert .yc-btn');
     if (!b || document.querySelector('#cert .yc-docs')) return;
-    var L = 'style="color:#fff;text-decoration:underline;text-underline-offset:3px" target="_blank" rel="noopener"', U = 'https://ski.aviapolis-tour.ru/';
+    var L = 'style="color:#fff;text-decoration:underline;text-underline-offset:3px" target="_blank" rel="noopener"', U = 'https://aviapolis-tour.ru/';
     var p = document.createElement('p');
     p.className = 'yc-docs';
     p.style.cssText = 'margin:18px 0 0;padding:0;font-size:14px;line-height:22px;color:#fff';
-    p.innerHTML = '<a ' + L + ' href="' + U + 'sertifikat-pamyatka.html">Памятка: срок, обмен и&nbsp;возврат</a> &nbsp;·&nbsp; <a ' + L + ' href="' + U + 'sertifikat-oferta.html">Оферта и&nbsp;правила</a>';
+    p.innerHTML = '<a ' + L + ' href="' + U + 'sertifikat-pamyatka">Памятка: срок, обмен и&nbsp;возврат</a> &nbsp;·&nbsp; <a ' + L + ' href="' + U + 'sertifikat-oferta">Оферта и&nbsp;правила</a>';
     b.insertAdjacentElement('afterend', p);
   }
   /* Единый вид блока цены, окна сертификата и примечаний на всех турах */
@@ -151,6 +151,16 @@
       if (t) l.href = 'https://aviapolis-tour.ru' + t;
     });
   }
+  /* Оферта, оферта сертификатов и памятка переехали на основной сайт. Ссылку в окне оплаты страница меняет на ходу, поэтому проверяем ещё и при нажатии */
+  var DOC = /^https:\/\/ski\.aviapolis-tour\.ru\/(oferta|sertifikat-oferta|sertifikat-pamyatka)\.html/;
+  function docFix(l) { var h = l.getAttribute('href') || ''; if (DOC.test(h)) l.href = h.replace(DOC, 'https://aviapolis-tour.ru/$1'); }
+  function docLinks() {
+    if (SKI) return;
+    document.querySelectorAll('a[href]').forEach(docFix);
+    ['mousedown', 'touchstart', 'click', 'auxclick'].forEach(function (t) {
+      document.addEventListener(t, function (e) { var l = e.target.closest && e.target.closest('a[href]'); if (l) docFix(l); }, { capture: true, passive: true });
+    });
+  }
   /* Ссылка на тур с #cert сразу открывает окно сертификата, если страница не открыла его сама */
   function certOpen() {
     if (location.hash !== '#cert') return;
@@ -159,6 +169,6 @@
       if (m && m.hidden && l) l.click();
     }, 300);
   }
-  function start() { newLinks(); same(); build(); certDocs(); certOpen(); }
+  function start() { newLinks(); docLinks(); same(); build(); certDocs(); certOpen(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
