@@ -419,3 +419,4 @@ ul{list-style:none}
 #allrecords .hero-links{gap:12px}
 #allrecords .hero-links a{display:inline-flex;align-items:center;height:38px;padding:0 20px;border-radius:999px;background:rgba(19,19,19,.42);color:#fff}
 #allrecords .hero-links a:hover{background:rgba(19,19,19,.6);text-decoration:none}
+@media (max-width:760px){#allrecords .hero-links{gap:8px;padding-inline:12px}#allrecords .hero-links a{height:36px;padding:0 14px;font-size:13px;white-space:nowrap}}
