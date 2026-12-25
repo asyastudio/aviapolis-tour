@@ -413,3 +413,9 @@ ul{list-style:none}
 #allrecords .top .pill,#allrecords .mnav .pill{color:var(--blue)}
 #allrecords .top .pill:hover,#allrecords .mnav .pill:hover{color:#fff;background:var(--blue)}
 #allrecords .hero-links a{color:#fff}
+/* Обычное начертание: в общем коде сайта подключено только жирное */
+@font-face{font-family:"Aviapolis";src:url("../fonts/aviapolis-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* Ссылки первого экрана лежат на снегу: ровная подложка, чтобы читались */
+#allrecords .hero-links{gap:12px}
+#allrecords .hero-links a{display:inline-flex;align-items:center;height:38px;padding:0 20px;border-radius:999px;background:rgba(19,19,19,.42);color:#fff}
+#allrecords .hero-links a:hover{background:rgba(19,19,19,.6);text-decoration:none}
